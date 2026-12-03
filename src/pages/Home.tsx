@@ -8,15 +8,15 @@ import { cars } from '../lib/cars'
 
 function Hero() {
   return (
-    <section className="hero-split on-sun relative pt-[72px] lg:min-h-[calc(var(--h)+72px)]" aria-labelledby="hero-title">
-      <div className="wrap relative z-10 grid grid-cols-12 gap-x-3 pb-6 pt-6 lg:min-h-[var(--h)] lg:content-center lg:py-12">
-        <div className="col-span-12 lg:col-span-6">
+    <section className="hero-split on-sun relative pt-[72px]" aria-labelledby="hero-title">
+      <div className="wrap relative z-10 grid grid-cols-12 gap-x-3 pb-6 pt-6 xl:min-h-[var(--ph)] xl:content-center xl:py-2">
+        <div className="col-span-12 xl:col-span-6">
           <p className="eyebrow">MiraSerra · Stand automóvel em Viseu</p>
           <h1 id="hero-title" className="mt-2 font-display text-display text-ink">
             Aqui o difícil é escolher.
           </h1>
-          <p className="mt-4 max-w-[40ch] text-lead text-ink">Desportivos seminovos, escolhidos um a um, revistos e com garantia.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <p className="mt-3 max-w-[40ch] text-lead text-ink">Desportivos seminovos, escolhidos um a um, revistos e com garantia.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
             <a href="#stock" className="btn btn-ink">
               Ver stock <Arrow />
             </a>
@@ -26,19 +26,14 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full overflow-hidden bg-ink lg:absolute lg:bottom-0 lg:left-[52%] lg:right-0 lg:top-[72px] lg:mt-0 lg:aspect-auto lg:w-auto">
-        <div aria-hidden="true" className="absolute inset-0 hidden scale-110 blur-[24px] brightness-[.6] lg:block">
-          <Img name="m4y-front" alt="" sizes="48vw" className="size-full object-cover" />
-        </div>
-        <div className="relative size-full lg:absolute lg:bottom-0 lg:right-0 lg:size-auto lg:w-full lg:[mask-image:linear-gradient(to_bottom,transparent_0,#000_22%)]">
-          <Img
-            name="m4y-front"
-            priority
-            sizes="(min-width: 1024px) 46vw, 100vw"
-            alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
-            className="size-full object-cover lg:aspect-[4/3] lg:h-auto"
-          />
-        </div>
+      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full bg-ink xl:absolute xl:bottom-0 xl:right-0 xl:mt-0 xl:w-[var(--pw)]">
+        <Img
+          name="m4y-front"
+          priority
+          sizes="(min-width: 1280px) 60vw, 100vw"
+          alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
+          className="size-full object-cover"
+        />
       </div>
     </section>
   )

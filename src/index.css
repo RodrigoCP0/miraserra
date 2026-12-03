@@ -208,10 +208,16 @@
     pointer-events: none;
   }
 
-  .hero-split { --h: max(640px, calc(100svh - 72px)); }
+  .hero-split {
+    --font: clamp(3rem, 8vw, 7.5rem);
+    --wl: max(48px, (100vw - 1280px) / 2);
+    --pw: calc(100vw - var(--wl) - var(--font) * 4.8 - 48px);
+    --ph: calc(var(--pw) * 0.75);
+  }
   .cut-hero-photo { clip-path: polygon(0 16.4%, 100% 0, 100% 100%, 0 100%); }
-  @media (min-width: 1024px) {
-    .cut-hero-photo { clip-path: polygon(calc(var(--h) * 0.1228) 0, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 1280px) {
+    .hero-split { min-height: calc(var(--ph) + 72px); }
+    .cut-hero-photo { clip-path: polygon(calc(var(--ph) * 0.1228) 0, 100% 0, 100% 100%, 0 100%); }
   }
   .cut-top { clip-path: polygon(0 calc(100vw * 0.1228), 100% 0, 100% 100%, 0 100%); padding-top: calc(64px + 100vw * 0.1228); }
   @media (min-width: 1024px) {
