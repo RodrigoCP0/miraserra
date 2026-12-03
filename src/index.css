@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #231F20;
+  --color-ink-2: #2A2627;
+  --color-ink-3: #343031;
+  --color-line: #423E3F;
+  --color-sun: #FFD523;
+  --color-mist: #A3A0A0;
+  --color-smoke: #D2D0D0;
+  --color-paper: #F4F4F4;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee 46s linear infinite reverse;
+  --animate-kenburns: kenburns 18s var(--ease-expo) both;
+  --animate-scrolldot: scrolldot 2.2s var(--ease-quart) infinite;
+  --animate-ping-slow: pingslow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1.18); }
+    to { transform: scale(1.02); }
+  }
+  @keyframes scrolldot {
+    0% { transform: translateY(-100%); }
+    60%, 100% { transform: translateY(260%); }
+  }
+  @keyframes pingslow {
+    0% { transform: scale(1); opacity: .7; }
+    80%, 100% { transform: scale(3.2); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ink);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-sun); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; border-radius: 2px; }
+  img { user-select: none; -webkit-user-drag: none; }
+  button { cursor: pointer; }
+  input, select, textarea { font: inherit; }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.88;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .shell { width: 100%; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); max-width: 1600px; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .range {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer;
+    --p: 50%;
+  }
+  .range::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--color-sun) var(--p), var(--color-line) var(--p)); }
+  .range::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--color-sun) var(--p), var(--color-line) var(--p)); }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 999px; background: var(--color-sun); border: 5px solid var(--color-ink); box-shadow: 0 0 0 1px var(--color-sun); transition: transform .25s var(--ease-expo); }
+  .range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 999px; background: var(--color-sun); border: 5px solid var(--color-ink); box-shadow: 0 0 0 1px var(--color-sun); }
+  .range:active::-webkit-slider-thumb { transform: scale(1.25); }
+  .grain::after {
+    content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 70; opacity: .05;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+html.has-cursor, html.has-cursor body, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor select, html.has-cursor [role="button"], html.has-cursor input[type="range"], html.has-cursor input[type="checkbox"], html.has-cursor input[type="radio"] { cursor: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
