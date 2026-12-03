@@ -26,14 +26,19 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full bg-ink lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[50%]">
-        <Img
-          name="m4y-front"
-          priority
-          sizes="(min-width: 1024px) 48vw, 100vw"
-          alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
-          className="size-full object-cover"
-        />
+      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full overflow-hidden bg-ink lg:absolute lg:bottom-0 lg:left-[52%] lg:right-0 lg:top-[72px] lg:mt-0 lg:aspect-auto lg:w-auto">
+        <div aria-hidden="true" className="absolute inset-0 hidden scale-110 blur-[24px] brightness-[.6] lg:block">
+          <Img name="m4y-front" alt="" sizes="48vw" className="size-full object-cover" />
+        </div>
+        <div className="relative size-full lg:absolute lg:bottom-0 lg:right-0 lg:size-auto lg:w-full lg:[mask-image:linear-gradient(to_bottom,transparent_0,#000_22%)]">
+          <Img
+            name="m4y-front"
+            priority
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
+            className="size-full object-cover lg:aspect-[4/3] lg:h-auto"
+          />
+        </div>
       </div>
     </section>
   )

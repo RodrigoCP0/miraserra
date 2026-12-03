@@ -210,6 +210,9 @@
 
   .hero-split { --h: max(640px, calc(100svh - 72px)); }
   .cut-hero-photo { clip-path: polygon(0 16.4%, 100% 0, 100% 100%, 0 100%); }
+  @media (min-width: 1024px) {
+    .cut-hero-photo { clip-path: polygon(calc(var(--h) * 0.1228) 0, 100% 0, 100% 100%, 0 100%); }
+  }
   .cut-top { clip-path: polygon(0 calc(100vw * 0.1228), 100% 0, 100% 100%, 0 100%); padding-top: calc(64px + 100vw * 0.1228); }
   @media (min-width: 1024px) {
     .cut-top { clip-path: polygon(0 calc(100vw * 0.1051), 100% 0, 100% 100%, 0 100%); padding-top: calc(96px + 100vw * 0.1051); }
