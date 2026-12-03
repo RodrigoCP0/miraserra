@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>MiraSerra · Stand automóvel em Viseu</title>
+    <title>MiraSerra · Stand automóvel em Viseu</title><link rel="preload" as="font" type="font/woff2" crossorigin href="/miraserra/assets/montserrat-latin-800-normal-axpkC1rd.woff2">
     <meta name="description" content="Desportivos seminovos, escolhidos um a um. BMW M4, Golf GTI, Audi RS3 e mais, em Viseu. Marca o teu test drive." />
     <meta name="theme-color" content="#231F20" />
     <link rel="icon" type="image/svg+xml" href="/miraserra/favicon.svg" />
@@ -13,17 +13,27 @@
     <meta property="og:image" content="/miraserra/og.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_PT" />
-    <link rel="preload" as="image" type="image/webp" href="/miraserra/img/m4y-front-1280.webp" imagesrcset="/miraserra/img/m4y-front-480.webp 480w, /miraserra/img/m4y-front-800.webp 800w, /miraserra/img/m4y-front-1280.webp 1280w, /miraserra/img/m4y-front-2048.webp 2048w" imagesizes="100vw" fetchpriority="high" />
-    <style>html,body{color:#fff;background:#231f20;margin:0}#boot{z-index:99;background:#231f20;justify-content:center;align-items:center;transition:opacity .5s;display:flex;position:fixed;inset:0}#boot img{width:min(30vw,150px);height:auto}</style>
-    <script type="module" crossorigin src="/miraserra/assets/index-Cj4VUYUQ.js"></script>
-    <link rel="modulepreload" crossorigin href="/miraserra/assets/rolldown-runtime-Dl_DZoUm.js">
-    <link rel="modulepreload" crossorigin href="/miraserra/assets/motion-BzcgyNnb.js">
-    <link rel="modulepreload" crossorigin href="/miraserra/assets/react-v1BPbrZQ.js">
-    <link rel="modulepreload" crossorigin href="/miraserra/assets/gsap-BZVPcu9T.js">
-    <link rel="stylesheet" crossorigin href="/miraserra/assets/index-C6pJWUQx.css">
+    <style>html,body{color:#fff;background:#231f20;margin:0}#boot{z-index:99;background:#231f20;justify-content:center;align-items:center;transition:opacity .5s;display:flex;position:fixed;inset:0}#boot .bg{object-fit:cover;width:100%;position:absolute;top:0;left:0}#boot .veil{background:#231f20d1;position:absolute;inset:0}#boot .m{width:min(30vw,150px);height:auto;position:relative}</style>
+    <script type="module" crossorigin src="/miraserra/assets/index-CFBfPfwp.js"></script>
+    <link rel="modulepreload" crossorigin href="/miraserra/assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="/miraserra/assets/motion-BEnnQ30b.js">
+    <link rel="modulepreload" crossorigin href="/miraserra/assets/react-HLmOjqqi.js">
+    <link rel="preload" as="style" crossorigin href="/miraserra/assets/index-Bd41zH9H.css" onload="this.onload=null;this.rel='stylesheet';window.__css=1;dispatchEvent(new Event('css'))"><noscript><link rel="stylesheet" href="/miraserra/assets/index-Bd41zH9H.css"></noscript>
   </head>
   <body>
-    <div id="boot" aria-hidden="true"><img src="/miraserra/brand/miraserra-simbolo.svg" width="307" height="177" alt="" fetchpriority="high" /></div>
+    <div id="boot" aria-hidden="true"></div>
+    <script>
+      (function () {
+        var b = '/miraserra/', p = location.pathname.slice(b.length - 1).replace(/\/$/, '') || '/'
+        var cars = { 'bmw-m4-competition-austin-yellow': 'm4y', 'bmw-m4-competition-g82-preto': 'm4c', 'bmw-m4-yas-marina': 'm4b', 'bmw-m4-black-sapphire': 'm4k', 'vw-golf-gti-clubsport': 'gcs', 'vw-golf-gti-performance': 'gti', 'vw-golf-gti-tcr': 'tcr', 'audi-rs3-sedan-nardo': 'rs3' }
+        var m = p.match(/^\/stock\/(.+)$/), wide = innerWidth >= 768
+        var img = 'm4y-hero', h = wide ? '100%' : '62%', pos = wide ? '50% 62%' : '28% 72%', sz = p === '/' ? '100vw' : '(max-width: 767px) 50vw, 100vw'
+        if (m && cars[m[1]]) { img = cars[m[1]] + '-front'; h = wide ? '92%' : '88%'; pos = '50% 50%'; sz = '100vw' }
+        else if (p === '/contactos') { img = 'rs3-light'; h = '72%'; pos = '50% 50%'; sz = '100vw' }
+        var u = b + 'img/' + img + '-', set = [480, 800, 1280, 2048].map(function (w) { return u + w + '.webp ' + w + 'w' }).join(', ')
+        document.getElementById('boot').innerHTML = '<img class="bg" src="' + u + '1280.webp" srcset="' + set + '" sizes="' + sz + '" width="2048" height="1536" alt="" fetchpriority="high" style="height:' + h + ';object-position:' + pos + '"><div class="veil" style="background:linear-gradient(to bottom,rgba(35,31,32,.55),#231F20 ' + h + ')"></div><img class="m" src="' + b + 'brand/miraserra-simbolo.svg" width="307" height="177" alt="">'
+      })()
+    </script>
     <div id="root"></div>
     <noscript><p style="padding:2rem;font-family:sans-serif">A MiraSerra precisa de JavaScript para mostrar o stock.</p></noscript>
   </body>
