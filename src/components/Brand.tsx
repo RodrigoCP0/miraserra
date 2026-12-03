@@ -47,3 +47,12 @@ export function CarLine({ className = '', draw = false }: { className?: string; 
     </svg>
   )
 }
+
+export function CarDivider({ className = '' }: { className?: string }) {
+  return (
+    <div className={`wrap flex items-end gap-2 ${className}`} aria-hidden="true">
+      <span className="mb-px h-[2px] flex-1 bg-sun" />
+      <CarLine className="-ml-2 h-auto w-[160px] shrink-0 lg:w-[220px]" />
+    </div>
+  )
+}

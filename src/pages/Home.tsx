@@ -1,111 +1,65 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Img } from '../components/Img'
-import { CarLine } from '../components/Brand'
+import { CarDivider } from '../components/Brand'
 import { Arrow, SectionHead } from '../components/ui'
 import { StockSection } from '../components/StockSection'
-import { featured as car } from '../lib/cars'
-import { int, km, money, one } from '../lib/format'
+import { cars } from '../lib/cars'
 
 function Hero() {
   return (
-    <section className="relative bg-ink pt-[72px]" aria-labelledby="hero-title">
-      <div className="relative aspect-[4/3] w-full lg:absolute lg:inset-0 lg:aspect-auto">
-        <Img
-          name="m4y-front"
-          priority
-          sizes="100vw"
-          alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
-          className="size-full object-cover object-[50%_60%] lg:object-[72%_62%]"
-        />
-        <div aria-hidden="true" className="absolute inset-0 hidden lg:block scrim-hero" />
-      </div>
-      <div className="wrap relative grid grid-cols-12 gap-x-3 pb-8 pt-4 lg:min-h-[calc(100svh-72px)] lg:content-end lg:pb-12 lg:pt-12">
-        <div className="col-span-12 lg:col-span-7">
-          <p className="eyebrow">Stand automóvel · Viseu</p>
-          <h1 id="hero-title" className="mt-2 font-display text-display text-paper">
-            Carros com <span className="text-sun">caráter.</span>
+    <section className="hero-split on-sun relative pt-[72px] lg:min-h-[calc(var(--h)+72px)]" aria-labelledby="hero-title">
+      <div className="wrap relative z-10 grid grid-cols-12 gap-x-3 pb-6 pt-6 lg:min-h-[var(--h)] lg:content-center lg:py-12">
+        <div className="col-span-12 lg:col-span-6">
+          <p className="eyebrow">MiraSerra · Stand automóvel em Viseu</p>
+          <h1 id="hero-title" className="mt-2 font-display text-display text-ink">
+            Aqui o difícil é escolher.
           </h1>
-          <p className="mt-3 max-w-[44ch] text-lead text-paper">Desportivos seminovos, escolhidos um a um, revistos e prontos para a estrada.</p>
+          <p className="mt-4 max-w-[40ch] text-lead text-ink">Desportivos seminovos, escolhidos um a um, revistos e com garantia.</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href="#stock" className="btn btn-primary">
+            <a href="#stock" className="btn btn-ink">
               Ver stock <Arrow />
             </a>
-            <Link to="/test-drive" className="btn btn-secondary">
+            <Link to="/test-drive" className="btn btn-outline-ink">
               Marca test drive
             </Link>
           </div>
         </div>
       </div>
+      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full bg-ink lg:absolute lg:bottom-0 lg:left-[52%] lg:right-0 lg:top-[72px] lg:mt-0 lg:aspect-auto lg:w-auto">
+        <Img
+          name="m4y-front"
+          priority
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
+          className="size-full object-cover object-[45%_62%]"
+        />
+      </div>
     </section>
   )
 }
 
-function Featured() {
-  const [active, setActive] = useState(0)
-  const stats = [
-    { label: 'Potência', value: `${int(car.hp)}`, unit: 'cv' },
-    { label: '0–100 km/h', value: one(car.accel), unit: 's' },
-    { label: 'Quilómetros', value: km(car.km).replace(' km', ''), unit: 'km' },
-  ]
+const facts = [
+  { n: '+120', label: 'pontos de inspeção em cada carro' },
+  { n: '24', label: 'meses de garantia, por escrito' },
+  { n: String(cars.length), label: 'desportivos selecionados em stock' },
+  { n: '48 h', label: 'para tratar de toda a papelada' },
+]
+
+function Facts() {
   return (
-    <section id="destaque" className="section border-t border-line bg-ink" aria-labelledby="destaque-title">
-      <div className="wrap">
-        <SectionHead
-          id="destaque-title"
-          eyebrow="Destaque do mês"
-          title={
-            <>
-              {car.brand} {car.model}
-            </>
-          }
-          intro={`${car.color} · ${car.year} · ${car.version}. ${car.description}`}
-        />
-        <div className="mt-6 grid grid-cols-12 gap-x-3 gap-y-4">
-          <div className="col-span-12 lg:col-span-8" data-reveal>
-            <div className="aspect-[4/3] overflow-hidden bg-ink-2">
-              <Img name={car.images[active].name} alt={car.images[active].alt} sizes="(min-width: 1280px) 845px, (min-width: 1024px) 66vw, 100vw" className="size-full object-cover" />
-            </div>
-            <div className="mt-2 grid grid-cols-4 gap-2" role="group" aria-label="Escolher fotografia">
-              {car.images.map((im, i) => (
-                <button
-                  key={im.name}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-pressed={i === active}
-                  className={`relative block aspect-[4/3] overflow-hidden border-2 ${i === active ? 'border-sun' : 'border-transparent hover:border-paper'}`}
-                >
-                  <Img name={im.name} alt="" sizes="200px" className="size-full object-cover" />
-                  <span className="sr-only">Ver fotografia: {im.label}</span>
-                </button>
-              ))}
-            </div>
+    <section className="bg-ink py-8 lg:py-12" aria-label="A MiraSerra em números">
+      <dl className="wrap grid grid-cols-12 gap-x-3 gap-y-4">
+        {facts.map((f) => (
+          <div key={f.label} className="col-span-6 border-l-2 border-sun pl-2 lg:col-span-3" data-reveal>
+            <dt className="sr-only">{f.label}</dt>
+            <dd>
+              <span className="block font-display text-stat tabular text-sun">{f.n}</span>
+              <span className="mt-1 block max-w-[22ch] text-body text-paper">{f.label}</span>
+            </dd>
           </div>
-          <div className="col-span-12 flex flex-col lg:col-span-4" data-reveal>
-            <dl className="grid grid-cols-1 gap-3 border-y border-line py-3 sm:grid-cols-3 lg:grid-cols-1">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="text-caption text-fog">{s.label}</dt>
-                  <dd className="mt-0.5 font-display text-stat tabular text-paper">
-                    {s.value}
-                    <span className="ml-1 font-sans text-body font-semibold text-sun">{s.unit}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-3 text-caption text-fog">Preço</p>
-            <p className="font-display text-h2 tabular text-sun">{money(car.price)}</p>
-            <div className="mt-4 flex flex-col gap-2 sm:flex-row lg:flex-col">
-              <Link to={`/stock/${car.id}`} className="btn btn-primary">
-                Ver este carro <Arrow />
-              </Link>
-              <Link to={`/test-drive?carro=${car.id}`} className="btn btn-secondary">
-                Marca test drive
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+        ))}
+      </dl>
     </section>
   )
 }
@@ -135,79 +89,160 @@ const points = [
 
 function Why() {
   return (
-    <section id="porque" className="section border-t border-line bg-ink" aria-labelledby="porque-title">
+    <section id="porque" className="on-sun cut-top pb-8 lg:pb-12" aria-labelledby="porque-title">
       <div className="wrap">
-        <SectionHead id="porque-title" eyebrow="Porquê a MiraSerra" title={<>Menos conversa. <span className="text-sun">Mais estrada.</span></>} intro="Somos um stand pequeno de propósito: poucos carros, todos bons, e alguém que te atende pelo nome." />
-        <ul className="mt-6 grid grid-cols-12 gap-x-3 gap-y-3">
-          {points.map((p) => (
-            <li key={p.title} className="col-span-12 bg-ink-2 p-3 sm:col-span-6 lg:col-span-3 lg:p-4" data-reveal>
-              <svg viewBox="0 0 48 48" className="size-6 text-sun" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-                {p.paths.map((d) => (
-                  <path key={d} d={d} />
-                ))}
-              </svg>
-              <h3 className="mt-3 font-display text-h3 text-paper">{p.title}</h3>
-              <p className="mt-1 text-body text-fog">{p.text}</p>
+        <div className="grid grid-cols-12 gap-x-3" data-reveal>
+          <div className="col-span-12 lg:col-span-8">
+            <p className="eyebrow">Porquê a MiraSerra</p>
+            <h2 id="porque-title" className="mt-2 font-display text-h2 text-ink">Menos conversa. Mais estrada.</h2>
+            <p className="mt-3 max-w-prose text-body text-ink">Somos um stand pequeno de propósito: poucos carros, todos bons, e alguém que te atende pelo nome.</p>
+          </div>
+        </div>
+        <ol className="mt-6 grid grid-cols-12 gap-x-3 gap-y-4">
+          {points.map((p, i) => (
+            <li key={p.title} className="col-span-12 border-t-2 border-ink pt-3 sm:col-span-6 lg:col-span-3" data-reveal>
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-display text-stat tabular text-ink" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <svg viewBox="0 0 48 48" className="size-6 text-ink" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                  {p.paths.map((d) => (
+                    <path key={d} d={d} />
+                  ))}
+                </svg>
+              </div>
+              <h3 className="mt-3 font-display text-h3 text-ink">{p.title}</h3>
+              <p className="mt-1 text-body text-ink">{p.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   )
 }
 
 const quotes = [
-  { quote: 'Disseram-me tudo sobre o carro antes de eu perguntar. Fui buscá-lo a Viseu e voltei pela serra só para o sentir.', name: 'Ricardo M.', place: 'Porto', car: 'BMW M4 Competition' },
-  { quote: 'Sem pressão e sem truques. Fiz o test drive, pensei uma semana e o carro ainda lá estava à minha espera.', name: 'Ana S.', place: 'Coimbra', car: 'Volkswagen Golf GTI' },
-  { quote: 'Trataram da retoma, do financiamento e da papelada. Eu só tive de escolher a música para a viagem.', name: 'Tiago F.', place: 'Viseu', car: 'Audi RS3 Sedan' },
+  { quote: 'Disseram-me tudo sobre o carro antes de eu perguntar. Fui buscá-lo a Viseu e voltei pela serra só para o sentir.', name: 'Ricardo M.', place: 'Porto', car: 'bmw-m4-competition-g82-preto' },
+  { quote: 'Sem pressão e sem truques. Fiz o test drive, pensei uma semana e o carro ainda lá estava à minha espera.', name: 'Ana S.', place: 'Coimbra', car: 'vw-golf-gti-performance' },
+  { quote: 'Trataram da retoma, do financiamento e da papelada. Eu só tive de escolher a música para a viagem.', name: 'Tiago F.', place: 'Viseu', car: 'audi-rs3-sedan-nardo' },
 ]
 
 function Testimonials() {
   return (
-    <section id="testemunhos" className="section border-t border-line bg-ink" aria-labelledby="testemunhos-title">
+    <section id="testemunhos" className="section bg-ink" aria-labelledby="testemunhos-title">
       <div className="wrap">
         <SectionHead id="testemunhos-title" eyebrow="Testemunhos" title="Quem já levou." />
-        <ul className="mt-6 grid grid-cols-12 gap-x-3 gap-y-3">
-          {quotes.map((q) => (
-            <li key={q.name} className="col-span-12 md:col-span-4" data-reveal>
-              <figure className="flex h-full flex-col bg-ink-2 p-3 lg:p-4">
-                <svg viewBox="0 0 32 24" className="h-3 w-4 text-sun" fill="currentColor" aria-hidden="true" focusable="false">
-                  <path d="M0 24V13.6C0 5.9 4.4 1.3 12.4 0l1.3 3.3C9.4 4.6 7.4 7 7.2 10.4H13V24H0Zm18 0V13.6C18 5.9 22.4 1.3 30.4 0l1.3 3.3c-4.3 1.3-6.3 3.7-6.5 7.1H31V24H18Z" />
-                </svg>
-                <blockquote className="mt-3 flex-1 text-lead text-paper">
-                  <p>{q.quote}</p>
-                </blockquote>
-                <figcaption className="mt-4 border-t border-line pt-2">
-                  <span className="block text-body font-semibold text-paper">{q.name}, {q.place}</span>
-                  <span className="block text-caption text-fog">Comprou um {q.car}</span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
+        <ul tabIndex={0} aria-label="Testemunhos de clientes. Desliza para ver mais." className="no-scrollbar -mx-3 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 md:mx-0 md:grid md:grid-cols-12 md:overflow-visible md:px-0">
+          {quotes.map((q) => {
+            const c = cars.find((x) => x.id === q.car)!
+            return (
+              <li key={q.name} className="w-[85%] shrink-0 snap-start md:col-span-4 md:w-auto" data-reveal>
+                <figure className="flex h-full flex-col bg-ink-2">
+                  <div className="aspect-[16/9] overflow-hidden">
+                    <Img name={c.images[0].name} alt="" sizes="(min-width: 768px) 33vw, 85vw" className="size-full object-cover" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-3">
+                    <svg viewBox="0 0 32 24" className="h-3 w-4 text-sun" fill="currentColor" aria-hidden="true" focusable="false">
+                      <path d="M0 24V13.6C0 5.9 4.4 1.3 12.4 0l1.3 3.3C9.4 4.6 7.4 7 7.2 10.4H13V24H0Zm18 0V13.6C18 5.9 22.4 1.3 30.4 0l1.3 3.3c-4.3 1.3-6.3 3.7-6.5 7.1H31V24H18Z" />
+                    </svg>
+                    <blockquote className="mt-2 flex-1 text-body text-paper">
+                      <p>{q.quote}</p>
+                    </blockquote>
+                    <figcaption className="mt-3 border-t border-line pt-2">
+                      <span className="block text-body font-semibold text-paper">{q.name}, {q.place}</span>
+                      <span className="block text-caption text-fog">Comprou um {c.brand} {c.model}</span>
+                    </figcaption>
+                  </div>
+                </figure>
+              </li>
+            )
+          })}
         </ul>
       </div>
     </section>
   )
 }
 
-function TestDriveCta() {
+type Quick = { name: string; phone: string; car: string }
+
+function TestDriveBanner() {
+  const [f, setF] = useState<Quick>({ name: '', phone: '', car: '' })
+  const [err, setErr] = useState<Partial<Record<keyof Quick, string>>>({})
+  const [sent, setSent] = useState(false)
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const x: Partial<Record<keyof Quick, string>> = {}
+    if (f.name.trim().length < 2) x.name = 'Escreve o teu nome.'
+    if (!/^(\+351\s?)?[29]\d{2}\s?\d{3}\s?\d{3}$/.test(f.phone.trim())) x.phone = 'Indica um número com 9 algarismos.'
+    if (!f.car) x.car = 'Escolhe um carro.'
+    setErr(x)
+    if (!Object.keys(x).length) setSent(true)
+    else document.getElementById(`q-${Object.keys(x)[0]}`)?.focus()
+  }
+  const msg = (k: keyof Quick) =>
+    err[k] ? (
+      <p id={`qe-${k}`} className="mt-1 text-caption font-semibold text-sun">
+        <span aria-hidden="true">⚠ </span>
+        <span className="sr-only">Erro: </span>
+        {err[k]}
+      </p>
+    ) : null
+  const car = cars.find((c) => c.id === f.car)
   return (
-    <section className="section border-t border-line bg-ink" aria-labelledby="cta-title">
-      <div className="wrap">
-        <div className="grid grid-cols-12 gap-x-3 gap-y-4 bg-ink-2 p-3 md:p-6 lg:p-8" data-reveal>
-          <CarLine className="col-span-12 w-[240px]" />
-          <div className="col-span-12 lg:col-span-7">
-            <p className="eyebrow">Test drive</p>
-            <h2 id="cta-title" className="mt-2 font-display text-h2 text-paper">Sente-o antes de decidires.</h2>
-            <p className="mt-3 max-w-prose text-body text-fog">Escolhe o carro, o dia e a hora. Confirmamos por telefone no mesmo dia e o carro fica à tua espera, revisto e com o depósito cheio.</p>
-          </div>
-          <div className="col-span-12 flex flex-col gap-2 sm:flex-row lg:col-span-5 lg:items-end lg:justify-end">
-            <Link to="/test-drive" className="btn btn-primary">
-              Marca test drive <Arrow />
-            </Link>
-            <a href="tel:+351232000000" className="btn btn-secondary">
-              Ligar 232 000 000
-            </a>
+    <section id="test-drive" className="relative overflow-hidden bg-ink" aria-labelledby="banner-title">
+      <div className="tint relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
+        <Img name="m4y-rear" alt="" sizes="100vw" className="size-full object-cover object-[70%_60%]" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent lg:hidden" />
+      </div>
+      <div aria-hidden="true" className="scrim-banner absolute inset-0 hidden lg:block" />
+      <div className="wrap relative grid grid-cols-12 gap-x-3 gap-y-6 pb-8 pt-3 lg:py-16">
+        <div className="col-span-12 lg:col-span-6" data-reveal>
+          <p className="eyebrow">Test drive</p>
+          <h2 id="banner-title" className="mt-2 font-display text-h2 text-paper">
+            Sente-o antes de <span className="text-sun">decidires.</span>
+          </h2>
+          <p className="mt-3 max-w-[44ch] text-body text-paper">Deixa o nome e o telemóvel. Ligamos-te no mesmo dia útil para combinar a hora, e o carro fica à tua espera, revisto e com o depósito cheio.</p>
+          <p className="mt-3 text-body">
+            <Link to="/test-drive" className="link">Prefiro escolher dia e hora no formulário completo</Link>
+          </p>
+        </div>
+        <div className="col-span-12 md:col-span-8 lg:col-span-5 lg:col-start-8" data-reveal>
+          <div className="bg-ink-2 p-3 lg:p-4">
+            {sent ? (
+              <div role="status">
+                <h3 className="font-display text-h3 text-paper">Obrigado, {f.name.trim().split(' ')[0]}.</h3>
+                <p className="mt-2 text-body text-fog">Ligamos-te para o {f.phone} hoje ou no próximo dia útil para marcar o test drive do {car?.brand} {car?.model}.</p>
+                <Link to={`/test-drive?carro=${f.car}`} className="btn btn-secondary mt-3">Escolher já o dia e a hora</Link>
+              </div>
+            ) : (
+              <form noValidate onSubmit={submit} aria-label="Pedido rápido de test drive">
+                <h3 className="font-display text-h3 text-paper">Pedido rápido</h3>
+                <div className="mt-3 space-y-3">
+                  <div>
+                    <label htmlFor="q-name" className="text-body font-semibold text-paper">Nome</label>
+                    <input id="q-name" className="field mt-1" autoComplete="name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} aria-invalid={err.name ? true : undefined} aria-describedby={err.name ? 'qe-name' : undefined} />
+                    {msg('name')}
+                  </div>
+                  <div>
+                    <label htmlFor="q-phone" className="text-body font-semibold text-paper">Telemóvel</label>
+                    <input id="q-phone" type="tel" inputMode="tel" className="field mt-1" autoComplete="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} aria-invalid={err.phone ? true : undefined} aria-describedby={err.phone ? 'qe-phone' : undefined} />
+                    {msg('phone')}
+                  </div>
+                  <div>
+                    <label htmlFor="q-car" className="text-body font-semibold text-paper">Carro</label>
+                    <select id="q-car" className="field mt-1" value={f.car} onChange={(e) => setF({ ...f, car: e.target.value })} aria-invalid={err.car ? true : undefined} aria-describedby={err.car ? 'qe-car' : undefined}>
+                      <option value="">Escolhe um carro</option>
+                      {cars.map((c) => (
+                        <option key={c.id} value={c.id}>{c.brand} {c.model} · {c.color}</option>
+                      ))}
+                    </select>
+                    {msg('car')}
+                  </div>
+                </div>
+                <button type="submit" className="btn btn-primary mt-4 w-full">
+                  Pedir test drive <Arrow />
+                </button>
+                <p className="mt-2 text-caption text-fog">Demonstração: este formulário não envia dados.</p>
+              </form>
+            )}
           </div>
         </div>
       </div>
@@ -257,7 +292,7 @@ function Contacts() {
   const [today, setToday] = useState(-1)
   useEffect(() => setToday(new Date().getDay()), [])
   return (
-    <section id="contactos" className="section border-t border-line bg-ink" aria-labelledby="contactos-title">
+    <section id="contactos" className="section bg-ink" aria-labelledby="contactos-title">
       <div className="wrap">
         <SectionHead id="contactos-title" eyebrow="Contactos" title={<>Passa cá. <span className="text-sun">O café é por nossa conta.</span></>} />
         <div className="mt-6 grid grid-cols-12 gap-x-3 gap-y-6">
@@ -283,18 +318,15 @@ function Contacts() {
             <table className="mt-4 w-full text-body">
               <caption className="mb-1 text-left text-caption font-semibold text-fog">Horário</caption>
               <tbody>
-                {hours.map((h) => {
-                  const isToday = h.days.includes(today)
-                  return (
-                    <tr key={h.d} className="border-b border-line">
-                      <th scope="row" className="py-1 text-left font-normal text-paper">
-                        {h.d}
-                        {isToday && <span className="ml-1 text-caption font-semibold text-sun">(hoje)</span>}
-                      </th>
-                      <td className="py-1 text-right tabular text-paper">{h.h}</td>
-                    </tr>
-                  )
-                })}
+                {hours.map((h) => (
+                  <tr key={h.d} className="border-b border-line">
+                    <th scope="row" className="py-1 text-left font-normal text-paper">
+                      {h.d}
+                      {h.days.includes(today) && <span className="ml-1 text-caption font-semibold text-sun">(hoje)</span>}
+                    </th>
+                    <td className="py-1 text-right tabular text-paper">{h.h}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -319,11 +351,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Featured />
+      <Facts />
       <StockSection />
       <Why />
       <Testimonials />
-      <TestDriveCta />
+      <TestDriveBanner />
+      <CarDivider className="pt-8 lg:pt-12" />
       <Contacts />
     </>
   )

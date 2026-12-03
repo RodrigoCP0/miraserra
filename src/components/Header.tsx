@@ -3,9 +3,9 @@ import { Link, useLocation } from 'react-router-dom'
 import { LogoHorizontal } from './Brand'
 
 export const nav = [
-  { to: '/#destaque', label: 'Destaque' },
   { to: '/#stock', label: 'Stock' },
   { to: '/#porque', label: 'Porquê nós' },
+  { to: '/#testemunhos', label: 'Testemunhos' },
   { to: '/#contactos', label: 'Contactos' },
 ]
 
