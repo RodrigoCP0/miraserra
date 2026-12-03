@@ -4,33 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>MiraSerra · Stand automóvel em Viseu</title>
-    <meta name="description" content="Desportivos seminovos, escolhidos um a um. BMW M4, Golf GTI, Audi RS3 e mais, em Viseu. Marca o teu test drive." />
+    <meta name="description" content="Desportivos seminovos escolhidos um a um, em Viseu." />
     <meta name="theme-color" content="#231F20" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
-    <meta property="og:title" content="MiraSerra · Carros com caráter." />
-    <meta property="og:description" content="Desportivos seminovos, escolhidos um a um, em Viseu." />
+    <meta property="og:title" content="MiraSerra · Stand automóvel em Viseu" />
+    <meta property="og:description" content="Desportivos seminovos escolhidos um a um, em Viseu." />
     <meta property="og:image" content="%BASE_URL%og.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_PT" />
-    <style>html,body{background:#231F20;color:#fff;margin:0}#boot{position:fixed;inset:0;z-index:99;background:#231F20;display:flex;align-items:center;justify-content:center;transition:opacity .5s}#boot .bg{position:absolute;left:0;top:0;width:100%;object-fit:cover}#boot .veil{position:absolute;inset:0;background:rgba(35,31,32,.82)}#boot .m{position:relative;width:min(30vw,150px);height:auto}</style>
   </head>
   <body>
-    <div id="boot" aria-hidden="true"></div>
-    <script>
-      (function () {
-        var b = '%BASE_URL%', p = location.pathname.slice(b.length - 1).replace(/\/$/, '') || '/'
-        var cars = { 'bmw-m4-competition-austin-yellow': 'm4y', 'bmw-m4-competition-g82-preto': 'm4c', 'bmw-m4-yas-marina': 'm4b', 'bmw-m4-black-sapphire': 'm4k', 'vw-golf-gti-clubsport': 'gcs', 'vw-golf-gti-performance': 'gti', 'vw-golf-gti-tcr': 'tcr', 'audi-rs3-sedan-nardo': 'rs3' }
-        var m = p.match(/^\/stock\/(.+)$/), wide = innerWidth >= 768
-        var img = 'm4y-hero', h = wide ? '100%' : '62%', pos = wide ? '50% 62%' : '28% 72%', sz = p === '/' ? '100vw' : '(max-width: 767px) 50vw, 100vw'
-        if (m && cars[m[1]]) { img = cars[m[1]] + '-front'; h = wide ? '92%' : '88%'; pos = '50% 50%'; sz = '100vw' }
-        else if (p === '/contactos') { img = 'rs3-light'; h = '72%'; pos = '50% 50%'; sz = '100vw' }
-        var u = b + 'img/' + img + '-', set = [480, 800, 1280, 2048].map(function (w) { return u + w + '.webp ' + w + 'w' }).join(', ')
-        document.getElementById('boot').innerHTML = '<img class="bg" src="' + u + '1280.webp" srcset="' + set + '" sizes="' + sz + '" width="2048" height="1536" alt="" fetchpriority="high" style="height:' + h + ';object-position:' + pos + '"><div class="veil" style="background:linear-gradient(to bottom,rgba(35,31,32,.55),#231F20 ' + h + ')"></div><img class="m" src="' + b + 'brand/miraserra-simbolo.svg" width="307" height="177" alt="">'
-      })()
-    </script>
     <div id="root"></div>
-    <noscript><p style="padding:2rem;font-family:sans-serif">A MiraSerra precisa de JavaScript para mostrar o stock.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

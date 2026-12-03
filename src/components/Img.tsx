@@ -1,28 +1,33 @@
-import type { ImgHTMLAttributes } from 'react'
-
 const base = import.meta.env.BASE_URL
 const widths = [480, 800, 1280, 2048]
 
-export const imgUrl = (name: string, w = 1280) => `${base}img/${name}-${w}.webp`
-export const srcSet = (name: string) => widths.map((w) => `${imgUrl(name, w)} ${w}w`).join(', ')
+export const photo = (name: string, w = 1280, ext: 'webp' | 'avif' = 'webp') => `${base}photos/${name}-${w}.${ext}`
+const set = (name: string, ext: 'webp' | 'avif') => widths.map((w) => `${photo(name, w, ext)} ${w}w`).join(', ')
 
-type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { name: string; alt: string; priority?: boolean }
+type Props = {
+  name: string
+  alt: string
+  sizes?: string
+  className?: string
+  priority?: boolean
+}
 
-export function Img({ name, alt, priority, sizes = '100vw', className, ...rest }: Props) {
+export function Img({ name, alt, sizes = '100vw', className = '', priority }: Props) {
   return (
-    <img
-      src={imgUrl(name)}
-      srcSet={srcSet(name)}
-      sizes={sizes}
-      alt={alt}
-      width={2048}
-      height={1536}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : 'auto'}
-      decoding={priority ? 'sync' : 'async'}
-      draggable={false}
-      className={className}
-      {...rest}
-    />
+    <picture className="contents">
+      <source type="image/avif" srcSet={set(name, 'avif')} sizes={sizes} />
+      <source type="image/webp" srcSet={set(name, 'webp')} sizes={sizes} />
+      <img
+        src={photo(name)}
+        alt={alt}
+        width={2048}
+        height={1536}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'auto'}
+        decoding="async"
+        draggable={false}
+        className={className}
+      />
+    </picture>
   )
 }
