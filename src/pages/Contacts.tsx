@@ -12,7 +12,7 @@ const faq = [
 export default function Contacts() {
   return (
     <>
-      <section className="relative overflow-hidden bg-ink pb-10 pt-36 md:pt-48">
+      <section className="relative overflow-hidden bg-ink pb-6 pt-32 md:pt-40">
         <div aria-hidden className="absolute inset-0 opacity-40">
           <Img name="rs3-light" alt="" sizes="100vw" priority className="size-full object-cover" />
         </div>
@@ -32,7 +32,7 @@ export default function Contacts() {
         </div>
       </section>
       <ContactBlock heading={false} />
-      <section className="border-t border-white/10 bg-ink py-20 md:py-28" aria-labelledby="faq-title">
+      <section className="border-t border-white/10 bg-ink py-16 md:py-24" aria-labelledby="faq-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Perguntas rápidas</Eyebrow>
@@ -48,7 +48,7 @@ export default function Contacts() {
                     <span className="absolute h-[2px] w-4 rotate-90 bg-sun transition-transform duration-500 group-open:rotate-0" />
                   </span>
                 </summary>
-                <p className="mt-4 max-w-2xl leading-relaxed text-white/65">{f.a}</p>
+                <p className="mt-4 max-w-2xl leading-relaxed text-white/75">{f.a}</p>
               </details>
             ))}
           </div>

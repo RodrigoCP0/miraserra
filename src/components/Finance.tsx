@@ -13,7 +13,7 @@ function Slider({ label, value, min, max, step, onChange, display, id, fmt = Str
         <output htmlFor={id} className="display tabular text-2xl md:text-3xl">{display}</output>
       </div>
       <input id={id} type="range" className="range mt-3" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} style={{ '--p': `${pct}%` } as React.CSSProperties} aria-valuetext={display} />
-      <div className="mt-1 flex justify-between text-xs text-white/40">
+      <div className="mt-1 flex justify-between text-xs text-white/70">
         <span>{fmt(min)}</span>
         <span>{fmt(max)}</span>
       </div>

@@ -30,7 +30,7 @@ function Chip({ active, onClick, children, count, disabled }: { active: boolean;
       {active && <motion.span layoutId="chip" className="absolute inset-0 bg-sun" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
       {!active && <span className="absolute inset-0 border border-white/15" />}
       <span className="relative">{children}</span>
-      {count !== undefined && <span className={`relative tabular text-xs ${active ? 'text-ink/60' : 'text-white/40'}`}>{count}</span>}
+      {count !== undefined && <span className={`relative tabular text-xs ${active ? 'text-ink/60' : 'text-white/70'}`}>{count}</span>}
     </button>
   )
 }
@@ -58,7 +58,7 @@ export default function Stock() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink pb-12 pt-36 md:pb-16 md:pt-48">
+      <section className="relative overflow-hidden bg-ink pb-10 pt-32 md:pb-12 md:pt-40">
         <div className="shell">
           <Eyebrow>Stock · Atualizado esta semana</Eyebrow>
           <div className="mt-6 flex items-end justify-between gap-6">
@@ -73,7 +73,7 @@ export default function Stock() {
         </div>
       </section>
 
-      <section aria-label="Filtros" className="sticky top-0 z-40 border-y border-white/10 bg-ink/85 backdrop-blur-xl">
+      <section aria-label="Filtros" className="relative z-40 border-y md:sticky md:top-0 border-white/10 bg-ink/85 backdrop-blur-xl">
         <div className="shell flex flex-col gap-4 py-4 xl:flex-row xl:flex-wrap xl:items-center xl:justify-between xl:gap-x-8">
           <LayoutGroup id="brand">
             <div className="no-scrollbar -mx-[clamp(1.25rem,4vw,4rem)] flex shrink-0 items-center gap-2 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] xl:mx-0 xl:px-0" role="group" aria-label="Marca">
@@ -126,9 +126,10 @@ export default function Stock() {
         </div>
       </section>
 
-      <section className="bg-ink pb-28 pt-12 md:pb-40 md:pt-16" aria-label="Resultados">
+      <section className="bg-ink pb-16 pt-10 md:pb-24 md:pt-12" aria-labelledby="results-title">
         <div className="shell">
-          <div className="mb-10 flex items-center justify-between text-sm text-white/60" aria-live="polite">
+          <h2 id="results-title" className="sr-only">Carros em stock</h2>
+          <div className="mb-10 flex items-center justify-between text-sm text-white/75" aria-live="polite">
             <p>
               <span className="font-semibold text-white">{list.length}</span> {list.length === 1 ? 'carro' : 'carros'}
             </p>

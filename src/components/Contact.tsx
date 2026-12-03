@@ -69,7 +69,7 @@ export function MapArt() {
 export function ContactBlock({ heading = true }: { heading?: boolean }) {
   const today = new Date().getDay()
   return (
-    <section className="bg-ink py-24 md:py-36" aria-labelledby={heading ? 'contact-title' : undefined} aria-label={heading ? undefined : 'Contactos e localização'}>
+    <section className="bg-ink py-16 md:py-24" aria-labelledby={heading ? 'contact-title' : undefined} aria-label={heading ? undefined : 'Contactos e localização'}>
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           {heading && (
@@ -99,7 +99,7 @@ export function ContactBlock({ heading = true }: { heading?: boolean }) {
               {hours.map((h) => {
                 const isToday = h.days.includes(today)
                 return (
-                  <li key={h.d} className={`flex items-center justify-between py-3.5 ${isToday ? 'text-white' : 'text-white/60'}`}>
+                  <li key={h.d} className={`flex items-center justify-between py-3.5 ${isToday ? 'text-white' : 'text-white/75'}`}>
                     <span className="flex items-center gap-3">
                       {isToday && <span className="size-1.5 rounded-full bg-sun" aria-hidden />}
                       {h.d}

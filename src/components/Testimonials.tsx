@@ -33,7 +33,7 @@ export function Testimonials() {
   const t = items[index]
   return (
     <section
-      className="relative overflow-hidden border-y border-white/10 bg-ink-2 py-24 md:py-36"
+      className="relative overflow-hidden border-y border-white/10 bg-ink-2 py-16 md:py-24"
       aria-roledescription="carrossel"
       aria-label="Testemunhos de clientes"
       onMouseEnter={() => setPaused(true)}
@@ -44,11 +44,11 @@ export function Testimonials() {
       <div className="shell relative">
         <div className="flex items-end justify-between gap-6">
           <Eyebrow>Quem já levou</Eyebrow>
-          <p className="display tabular text-sm text-white/50" aria-live="polite">
+          <p className="display tabular text-sm text-white/70" aria-live="polite">
             <span className="text-white">{pad(index + 1)}</span> / {pad(items.length)}
           </p>
         </div>
-        <div className="relative mt-12 min-h-[400px] sm:min-h-[340px] md:mt-16 md:min-h-[320px]">
+        <div className="relative mt-10 min-h-[400px] sm:min-h-[340px] md:mt-12 md:min-h-[320px]">
           <AnimatePresence mode="popLayout" custom={dir} initial={false}>
             <motion.figure
               key={index}

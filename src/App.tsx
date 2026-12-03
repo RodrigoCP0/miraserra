@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Header } from './components/Header'
@@ -7,14 +7,14 @@ import { Cursor } from './components/Cursor'
 import { Loader } from './components/Loader'
 import { Symbol } from './components/Brand'
 import { IntroContext, easeQuart } from './lib/intro'
-import { initLenis, lockScroll, scrollToTop, ScrollTrigger } from './lib/scroll'
+import { initLenis, lockScroll, refreshScroll, scrollToTop } from './lib/scroll'
 import Home from './pages/Home'
 
-const Stock = lazy(() => import('./pages/Stock'))
-const CarPage = lazy(() => import('./pages/CarPage'))
-const TestDrive = lazy(() => import('./pages/TestDrive'))
-const Contacts = lazy(() => import('./pages/Contacts'))
-const NotFound = lazy(() => import('./pages/NotFound'))
+import Stock from './pages/Stock'
+import CarPage from './pages/CarPage'
+import TestDrive from './pages/TestDrive'
+import Contacts from './pages/Contacts'
+import NotFound from './pages/NotFound'
 
 const titles: Record<string, string> = {
   '/': 'MiraSerra · Carros com caráter.',
@@ -77,7 +77,7 @@ export default function App() {
     }
     lockScroll(false)
     setReady(true)
-    ScrollTrigger.refresh()
+    refreshScroll()
   }, [])
 
   useEffect(() => {
@@ -97,7 +97,7 @@ export default function App() {
             mode="wait"
             onExitComplete={() => {
               scrollToTop()
-              requestAnimationFrame(() => ScrollTrigger.refresh())
+              requestAnimationFrame(() => refreshScroll())
             }}
           >
             <Page key={location.pathname}>
@@ -113,7 +113,7 @@ export default function App() {
                   </Routes>
                 </Suspense>
               </main>
-              <Footer />
+              <Footer cta={location.pathname !== '/test-drive'} />
             </Page>
           </AnimatePresence>
         </div>

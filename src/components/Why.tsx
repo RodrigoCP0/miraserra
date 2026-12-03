@@ -27,21 +27,21 @@ const points = [
 
 export function Why() {
   return (
-    <section id="porque" className="relative bg-ink py-28 md:py-44" aria-labelledby="why-title">
+    <section id="porque" className="relative bg-ink py-16 md:py-24" aria-labelledby="why-title">
       <div className="shell">
         <div className="grid gap-10 md:grid-cols-12">
           <SectionTitle eyebrow="Porquê a MiraSerra" title="Menos conversa. Mais estrada." accent={['estrada.']} id="why-title" className="md:col-span-8" />
-          <p className="self-end text-lg text-white/70 md:col-span-4">Somos um stand pequeno de propósito. Poucos carros, todos bons, e alguém que te atende pelo nome.</p>
+          <p className="self-end text-lg text-white/80 md:col-span-4">Somos um stand pequeno de propósito. Poucos carros, todos bons, e alguém que te atende pelo nome.</p>
         </div>
-        <ol className="mt-20 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4 md:mt-28">
+        <ol className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
           {points.map((p, i) => (
             <motion.li
               key={p.title}
               className="group relative flex flex-col bg-ink p-8 pt-10 md:p-10"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-              transition={{ duration: 1, delay: i * 0.12, ease }}
+              viewport={{ once: true, amount: 0, margin: '0px 0px -10% 0px' }}
+              transition={{ duration: 0.6, delay: i * 0.06, ease }}
             >
               <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-sun transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-x-100" />
               <div className="flex items-start justify-between">
@@ -52,15 +52,15 @@ export function Why() {
                       d={d}
                       initial={{ pathLength: 0, opacity: 0 }}
                       whileInView={{ pathLength: 1, opacity: 1 }}
-                      viewport={{ once: true, margin: '0px 0px -15% 0px' }}
-                      transition={{ pathLength: { duration: 1.4, delay: 0.3 + i * 0.15 + j * 0.25, ease: [0.65, 0, 0.35, 1] }, opacity: { duration: 0.01, delay: 0.3 + i * 0.15 + j * 0.25 } }}
+                      viewport={{ once: true, amount: 0, margin: '0px 0px -10% 0px' }}
+                      transition={{ pathLength: { duration: 0.9, delay: 0.1 + i * 0.08 + j * 0.15, ease: [0.65, 0, 0.35, 1] }, opacity: { duration: 0.01, delay: 0.1 + i * 0.08 + j * 0.15 } }}
                     />
                   ))}
                 </svg>
-                <span className="display tabular text-sm text-white/30">{String(i + 1).padStart(2, '0')}</span>
+                <span aria-hidden className="display tabular text-sm text-white/75">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <h3 className="display mt-14 text-2xl tracking-[-0.03em] md:text-[1.7rem]">{p.title}</h3>
-              <p className="mt-4 leading-relaxed text-white/65">{p.text}</p>
+              <p className="mt-4 leading-relaxed text-white/80">{p.text}</p>
             </motion.li>
           ))}
         </ol>

@@ -22,3 +22,6 @@ for (const [file, name] of Object.entries(map)) {
 }
 await sharp(path.join(src,'IMG_8001_blur.jpg')).rotate().resize(1200,630,{fit:'cover'}).jpeg({quality:80}).toFile('public/og.jpg')
 console.log(fs.readdirSync(out).length)
+for (const w of [480, 800, 1280, 2048]) {
+  await sharp(path.join(src, 'IMG_8001_blur.jpg')).rotate().resize({ width: w, withoutEnlargement: true }).sharpen({ sigma: 0.6 }).webp({ quality: 90, effort: 6 }).toFile(path.join(out, `m4y-hero-${w}.webp`))
+}

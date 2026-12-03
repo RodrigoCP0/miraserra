@@ -5,6 +5,7 @@ import { Img } from '../components/Img'
 import { CarLine } from '../components/Brand'
 import { Arrow, Button, Eyebrow, SplitWords } from '../components/ui'
 import { cars, getCar } from '../lib/cars'
+import { CarCard } from '../components/CarCard'
 import { money } from '../lib/format'
 import { ease } from '../lib/intro'
 import { scrollToEl } from '../lib/scroll'
@@ -93,19 +94,22 @@ export default function TestDrive() {
     'aria-describedby': errors[k] ? `e-${k}` : undefined,
   })
 
-  const inputCls = (k: keyof Form) => `peer w-full border-b bg-transparent pb-3 pt-7 text-lg outline-none transition-colors placeholder:text-transparent focus:border-sun ${errors[k] ? 'border-red-400' : 'border-white/20'}`
-  const labelCls = 'pointer-events-none absolute left-0 top-7 text-lg text-white/50 transition-all duration-300 peer-focus:top-0 peer-focus:text-xs peer-focus:text-sun peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs'
+  const inputCls = (k: keyof Form) => `peer w-full border-b bg-transparent pb-3 pt-7 text-lg outline-none transition-colors placeholder:text-transparent focus:border-sun ${errors[k] ? 'border-sun' : 'border-white/20'}`
+  const labelCls = 'pointer-events-none absolute left-0 top-7 text-lg text-white/70 transition-all duration-300 peer-focus:top-0 peer-focus:text-xs peer-focus:text-sun peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-xs'
   const err = (k: keyof Errors) =>
     errors[k] ? (
-      <motion.p id={`e-${k}`} role="alert" className="mt-2 text-sm text-red-300" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.p id={`e-${k}`} role="alert" className="mt-2 text-sm text-sun" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}>
         {errors[k]}
       </motion.p>
     ) : null
 
+  const highlights = cars.filter((c) => c.id !== carId).sort((a, b) => b.added - a.added).slice(0, 3)
+
   return (
-    <section className="relative min-h-svh bg-ink pb-28 pt-36 md:pb-40 md:pt-48" aria-labelledby="td-title">
+    <>
+    <section className="relative min-h-svh bg-ink pb-16 pt-32 md:pb-24 md:pt-40" aria-labelledby="td-title">
       <div className="shell grid gap-14 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
+        <aside className="min-w-0 lg:col-span-4">
           <div className="lg:sticky lg:top-32">
             <Eyebrow>Test drive</Eyebrow>
             <h1 id="td-title" className="display mt-6 text-[clamp(3rem,5.6vw,5.6rem)]">
@@ -128,7 +132,7 @@ export default function TestDrive() {
           </div>
         </aside>
 
-        <div ref={top} className="lg:col-span-8">
+        <div ref={top} className="min-w-0 lg:col-span-8">
           {!sent && (
             <ol className="mb-12 grid grid-cols-3 gap-2" aria-label="Passos">
               {steps.map((s, i) => (
@@ -137,7 +141,7 @@ export default function TestDrive() {
                     <span className="relative block h-[3px] overflow-hidden bg-white/15">
                       <motion.span className="absolute inset-0 origin-left bg-sun" initial={false} animate={{ scaleX: i <= step ? 1 : 0 }} transition={{ duration: 0.8, ease }} />
                     </span>
-                    <span className={`mt-3 flex items-baseline gap-2 text-sm font-semibold ${i <= step ? 'text-white' : 'text-white/40'}`}>
+                    <span className={`mt-3 flex items-baseline gap-2 text-sm font-semibold ${i <= step ? 'text-white' : 'text-white/70'}`}>
                       <span className="tabular text-xs text-sun">0{i + 1}</span> {s}
                     </span>
                   </button>
@@ -184,7 +188,7 @@ export default function TestDrive() {
                 transition={{ duration: 0.55, ease }}
               >
                 {step === 0 && (
-                  <fieldset>
+                  <fieldset className="min-w-0">
                     <legend className="display text-3xl md:text-4xl">Que carro queres conduzir?</legend>
                     <div id="f-car" tabIndex={-1} role="radiogroup" aria-label="Carro" aria-describedby={errors.car ? 'e-car' : undefined} className="mt-8 grid gap-3 outline-none sm:grid-cols-2">
                       {cars.map((c) => {
@@ -205,8 +209,8 @@ export default function TestDrive() {
                               <Img name={c.images[0].name} alt="" sizes="96px" className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
                             </span>
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate font-semibold">{c.brand} {c.model}</span>
-                              <span className="block text-sm text-white/55">{c.color} · {money(c.price)}</span>
+                              <span className="block font-semibold leading-snug">{c.brand} {c.model}</span>
+                              <span className="mt-0.5 block text-sm text-white/75">{c.color} · {money(c.price)}</span>
                             </span>
                             <span className={`mr-1 flex size-5 shrink-0 items-center justify-center rounded-full border ${on ? 'border-sun bg-sun' : 'border-white/30'}`}>
                               {on && <motion.span layoutId="radio" className="size-2 rounded-full bg-ink" />}
@@ -220,7 +224,7 @@ export default function TestDrive() {
                 )}
 
                 {step === 1 && (
-                  <fieldset>
+                  <fieldset className="min-w-0">
                     <legend className="display text-3xl md:text-4xl">Quando te dá jeito?</legend>
                     <p className="eyebrow mt-8 text-mist">Dia</p>
                     <div id="f-date" tabIndex={-1} role="radiogroup" aria-label="Dia" className="no-scrollbar -mx-[clamp(1.25rem,4vw,4rem)] mt-4 flex gap-2 overflow-x-auto px-[clamp(1.25rem,4vw,4rem)] pb-2 outline-none lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
@@ -239,9 +243,9 @@ export default function TestDrive() {
                             }}
                             className={`flex w-20 shrink-0 flex-col items-center border py-4 transition-colors lg:w-auto ${on ? 'border-sun bg-sun text-ink' : 'border-white/12 hover:border-white/40'}`}
                           >
-                            <span className={`text-xs uppercase ${on ? 'text-ink/70' : 'text-white/50'}`}>{dayFmt.format(d).replace('.', '')}</span>
+                            <span className={`text-xs uppercase ${on ? 'text-ink/70' : 'text-white/70'}`}>{dayFmt.format(d).replace('.', '')}</span>
                             <span className="display tabular mt-1 text-3xl">{d.getDate()}</span>
-                            <span className={`text-xs ${on ? 'text-ink/70' : 'text-white/50'}`}>{monthFmt.format(d).replace('.', '')}</span>
+                            <span className={`text-xs ${on ? 'text-ink/70' : 'text-white/70'}`}>{monthFmt.format(d).replace('.', '')}</span>
                           </button>
                         )
                       })}
@@ -273,7 +277,7 @@ export default function TestDrive() {
                 )}
 
                 {step === 2 && (
-                  <fieldset>
+                  <fieldset className="min-w-0">
                     <legend className="display text-3xl md:text-4xl">Como te contactamos?</legend>
                     <div className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                       <div className="relative sm:col-span-2">
@@ -324,7 +328,7 @@ export default function TestDrive() {
                       <Arrow className="size-4 rotate-180" /> Voltar
                     </button>
                   ) : (
-                    <Link to="/stock" className="text-sm text-white/60 hover:text-white">Ainda a ver o stock?</Link>
+                    <Link to="/stock" className="text-sm text-white/75 hover:text-white">Ainda a ver o stock?</Link>
                   )}
                   <Button type="submit">
                     {step < 2 ? 'Continuar' : 'Marcar test drive'} <Arrow />
@@ -336,5 +340,26 @@ export default function TestDrive() {
         </div>
       </div>
     </section>
+    <section className="border-t border-white/10 bg-ink-2 py-16 md:py-24" aria-labelledby="td-more">
+      <div className="shell">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>Em destaque</Eyebrow>
+            <h2 id="td-more" className="display mt-6 text-[clamp(2.4rem,5vw,4.5rem)]">Ainda a decidir?</h2>
+          </div>
+          <div className="flex flex-col gap-1 text-white/80 md:text-right">
+            <a href="tel:+351232000000" className="text-lg font-semibold text-white hover:text-sun">+351 232 000 000</a>
+            <a href="mailto:ola@miraserra.pt" className="hover:text-sun">ola@miraserra.pt</a>
+            <span>Rua da Serra 120, Viseu · Seg a Sáb</span>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {highlights.map((c) => (
+            <CarCard key={c.id} car={c} />
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   )
 }

@@ -82,7 +82,7 @@ export function CarLine({ className = '', color = '#FFD523', duration = 1.6, del
           strokeLinejoin="round"
           mask={`url(#m${id})`}
           initial={hidden}
-          {...(inView ? { whileInView: draw, viewport: { once: !loop, margin: '-10%' } } : { animate: draw })}
+          {...(inView ? { whileInView: draw, viewport: { once: !loop, amount: 0 } } : { animate: draw })}
           transition={transition}
         />
       ) : (

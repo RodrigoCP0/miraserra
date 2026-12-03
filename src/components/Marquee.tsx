@@ -22,7 +22,7 @@ export function Marquee() {
           </div>
         </motion.div>
       </div>
-      <div className="mt-1 rotate-1 scale-105 border-y border-white/10 py-3 text-white/60 md:py-4">
+      <div className="mt-1 rotate-1 scale-105 border-y border-white/10 py-3 text-white/75 md:py-4">
         <div className="flex w-max animate-marquee-rev whitespace-nowrap" aria-hidden>
           {items.map((_, i) => (
             <span key={i} className="eyebrow px-6 text-sm md:text-base">

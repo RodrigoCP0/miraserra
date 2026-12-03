@@ -28,7 +28,7 @@ export default function Home() {
       <Hero />
       <Marquee />
       <Featured />
-      <section className="bg-ink py-28 md:py-44" aria-labelledby="stock-title">
+      <section className="bg-ink py-16 md:py-24" aria-labelledby="stock-title">
         <div className="shell">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <SectionTitle eyebrow="Acabados de chegar" title="Em stock agora." accent={['agora.']} id="stock-title" />
@@ -38,9 +38,9 @@ export default function Home() {
               </Button>
             </Reveal>
           </div>
-          <div className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 md:mt-24">
+          <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 md:mt-16">
             {latest.map((c, i) => (
-              <Reveal key={c.id} delay={i * 0.1}>
+              <Reveal key={c.id} delay={i * 0.06}>
                 <CarCard car={c} index={i} />
               </Reveal>
             ))}
@@ -48,14 +48,14 @@ export default function Home() {
         </div>
       </section>
       <Why />
-      <section className="relative overflow-hidden bg-sun py-20 text-ink md:py-28" aria-label="Retoma">
-        <CarLine color="#231F20" inView className="pointer-events-none absolute -right-[8%] top-1/2 w-[70%] -translate-y-1/2 opacity-[0.12] md:w-[52%]" duration={2.2} />
+      <section className="relative overflow-hidden bg-sun py-16 text-ink md:py-24" aria-label="Retoma">
+        <CarLine color="#231F20" inView className="pointer-events-none absolute -right-[8%] top-1/2 w-[70%] -translate-y-1/2 opacity-[0.14] md:w-[52%]" duration={1.4} />
         <div className="shell relative flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
           <Reveal>
             <p className="eyebrow">Retoma</p>
             <p className="display mt-4 max-w-3xl text-[clamp(2.2rem,5.6vw,5rem)]">O teu carro vale mais do que pensas.</p>
           </Reveal>
-          <Reveal delay={0.15}>
+          <Reveal delay={0.08}>
             <Button to="/contactos" variant="dark">
               Avaliar o meu carro <Arrow />
             </Button>

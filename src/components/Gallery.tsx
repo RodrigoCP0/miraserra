@@ -83,11 +83,11 @@ export function Gallery({ car }: { car: Car }) {
             <div className="flex items-end gap-6">
               <p className="display tabular text-5xl md:text-7xl" aria-live="polite">
                 {pad(index + 1)}
-                <span className="text-xl text-white/40 md:text-2xl"> / {pad(n)}</span>
+                <span className="text-xl text-white/70 md:text-2xl"> / {pad(n)}</span>
               </p>
               <div className="hidden gap-2 pb-2 md:flex">
                 {car.images.map((im, i) => (
-                  <button key={im.name} type="button" onClick={() => setIndex(i)} aria-label={`Ver fotografia ${i + 1}: ${im.label}`} aria-current={i === index} className={`relative h-14 w-20 overflow-hidden transition-opacity ${i === index ? 'opacity-100' : 'opacity-45 hover:opacity-80'}`}>
+                  <button key={im.name} type="button" onClick={() => setIndex(i)} aria-label={`Ver fotografia ${i + 1}: ${im.label}`} aria-current={i === index} className={`relative h-14 w-20 overflow-hidden transition-opacity ${i === index ? 'opacity-100' : 'opacity-60 hover:opacity-90'}`}>
                     <Img name={im.name} alt="" sizes="80px" className="size-full object-cover" />
                     {i === index && <motion.span layoutId="thumb" className="absolute inset-x-0 bottom-0 h-[3px] bg-sun" />}
                   </button>

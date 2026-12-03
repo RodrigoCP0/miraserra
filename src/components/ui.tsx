@@ -32,10 +32,10 @@ export function Arrow({ className = 'size-4' }: { className?: string }) {
   )
 }
 
-export function Reveal({ children, delay = 0, className = '', y = 40, as = 'div' }: { children: ReactNode; delay?: number; className?: string; y?: number; as?: 'div' | 'li' | 'p' | 'span' }) {
+export function Reveal({ children, delay = 0, className = '', y = 24, as = 'div' }: { children: ReactNode; delay?: number; className?: string; y?: number; as?: 'div' | 'li' | 'p' | 'span' }) {
   const M = motion[as] as typeof motion.div
   return (
-    <M className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ duration: 1, delay, ease }}>
+    <M className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0, margin: '0px 0px -10% 0px' }} transition={{ duration: 0.6, delay: Math.min(delay, 0.2), ease }}>
       {children}
     </M>
   )
@@ -43,7 +43,7 @@ export function Reveal({ children, delay = 0, className = '', y = 40, as = 'div'
 
 export function SplitWords({ text, className = '', delay = 0, accent }: { text: string; className?: string; delay?: number; accent?: string[] }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
+  const inView = useInView(ref, { once: true, amount: 0, margin: '0px 0px -10% 0px' })
   const words = text.split(' ')
   return (
     <span ref={ref} className={className}>
@@ -54,7 +54,7 @@ export function SplitWords({ text, className = '', delay = 0, accent }: { text: 
             className={`inline-block ${accent?.includes(wd) ? 'text-sun' : ''}`}
             initial={{ y: '105%' }}
             animate={inView ? { y: 0 } : undefined}
-            transition={{ duration: 1.05, delay: delay + i * 0.07, ease }}
+            transition={{ duration: 0.6, delay: delay + i * 0.05, ease }}
           >
             {wd}
             {i < words.length - 1 ? ' ' : ''}

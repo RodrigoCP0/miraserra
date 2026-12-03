@@ -42,7 +42,7 @@ export default function CarPage() {
     <>
       <Gallery car={car} />
 
-      <section className="bg-ink pb-20 pt-14 md:pb-28 md:pt-20" aria-labelledby="car-title">
+      <section className="bg-ink pb-16 pt-14 md:pb-24 md:pt-20" aria-labelledby="car-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Eyebrow>{car.brand} · {car.version}</Eyebrow>
@@ -51,14 +51,14 @@ export default function CarPage() {
             </h1>
             <Reveal delay={0.2}>
               <p className="mt-6 text-xl text-white/80 md:text-2xl">{car.tagline}</p>
-              <p className="mt-6 max-w-2xl leading-relaxed text-white/65">{car.description}</p>
+              <p className="mt-6 max-w-2xl leading-relaxed text-white/75">{car.description}</p>
             </Reveal>
           </div>
           <Reveal className="lg:col-span-4 lg:pt-10" delay={0.15}>
             <div className="border-t-[3px] border-sun bg-ink-2 p-7 md:p-8">
               <p className="eyebrow text-mist">Preço</p>
               <p className="display mt-3 text-5xl md:text-6xl">{money(car.price)}</p>
-              <p className="mt-2 text-sm text-white/60">ou desde <span className="font-semibold text-sun">{money(Math.ceil(from))}/mês</span>*</p>
+              <p className="mt-2 text-sm text-white/75">ou desde <span className="font-semibold text-sun">{money(Math.ceil(from))}/mês</span>*</p>
               <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
                 <div><dt className="text-xs text-mist">Ano</dt><dd className="mt-1 font-semibold">{car.year}</dd></div>
                 <div><dt className="text-xs text-mist">Km</dt><dd className="mt-1 font-semibold">{int(car.km)}</dd></div>
@@ -68,13 +68,13 @@ export default function CarPage() {
                 <Button to={`/test-drive?carro=${car.id}`}>Marca test drive <Arrow /></Button>
                 <Button href="tel:+351232000000" variant="ghost">Ligar +351 232 000 000</Button>
               </div>
-              <p className="mt-5 text-xs text-white/40">*Com 20% de entrada, 120 meses, TAN 7,9%. Simulação indicativa.</p>
+              <p className="mt-5 text-xs text-white/70">*Com 20% de entrada, 120 meses, TAN 7,9%. Simulação indicativa.</p>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-ink py-20 md:py-28" aria-labelledby="specs-title">
+      <section className="border-t border-white/10 bg-ink py-16 md:py-24" aria-labelledby="specs-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Ficha técnica</Eyebrow>
@@ -95,7 +95,7 @@ export default function CarPage() {
           <dl className="grid sm:grid-cols-2 lg:col-span-8 lg:gap-x-10">
             {specs.map(([k, v], i) => (
               <Reveal key={k} y={16} delay={Math.min(i, 8) * 0.03} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-4">
-                <dt className="text-white/55">{k}</dt>
+                <dt className="text-white/75">{k}</dt>
                 <dd className="text-right font-semibold">{v}</dd>
               </Reveal>
             ))}
@@ -103,7 +103,7 @@ export default function CarPage() {
         </div>
       </section>
 
-      <section className="bg-ink pb-20 md:pb-28" aria-labelledby="equip-title">
+      <section className="bg-ink pb-16 md:pb-24" aria-labelledby="equip-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Eyebrow>Equipamento</Eyebrow>
@@ -117,20 +117,20 @@ export default function CarPage() {
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-ink py-20 md:py-28" aria-labelledby="fin-title">
+      <section className="border-t border-white/10 bg-ink py-16 md:py-24" aria-labelledby="fin-title">
         <div className="shell">
           <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow>Simulador de financiamento</Eyebrow>
               <h2 id="fin-title" className="display mt-6 text-5xl md:text-7xl">Faz as contas.</h2>
             </div>
-            <p className="max-w-sm text-white/60">Mexe na entrada e no prazo. A prestação atualiza-se na hora.</p>
+            <p className="max-w-sm text-white/75">Mexe na entrada e no prazo. A prestação atualiza-se na hora.</p>
           </div>
           <Finance car={car} />
         </div>
       </section>
 
-      <section className="border-t border-white/10 bg-ink py-20 md:py-28" aria-labelledby="others-title">
+      <section className="border-t border-white/10 bg-ink py-16 md:py-24" aria-labelledby="others-title">
         <div className="shell">
           <div className="mb-14 flex items-end justify-between gap-6">
             <div>

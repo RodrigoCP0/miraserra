@@ -4,7 +4,7 @@ import { Img } from './Img'
 import { Arrow, Eyebrow } from './ui'
 import { featured as car } from '../lib/cars'
 import { int, one } from '../lib/format'
-import { gsap, prefersReduced } from '../lib/scroll'
+import { loadGsap, prefersReduced } from '../lib/scroll'
 
 const stats = [
   { key: 'hp', value: car.hp, unit: 'cv', label: 'Potência', fmt: (v: number) => int(v) },
@@ -19,6 +19,10 @@ export function Featured() {
   useLayoutEffect(() => {
     const el = root.current
     if (!el || reduced) return
+    let cancelled = false
+    let cleanup = () => {}
+    loadGsap().then(({ gsap, ScrollTrigger }) => {
+    if (cancelled) return
     const ctx = gsap.context(() => {
       const slides = gsap.utils.toArray<HTMLElement>('[data-slide]')
       const imgs = gsap.utils.toArray<HTMLElement>('[data-slide-img]')
@@ -35,26 +39,26 @@ export function Featured() {
         scrollTrigger: {
           trigger: el.querySelector('[data-pin]'),
           start: 'top top',
-          end: () => `+=${window.innerHeight * 3.2}`,
+          end: () => `+=${window.innerHeight * 2.8}`,
           pin: true,
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const p = self.progress
-            const k = Math.min(1, p / 0.55)
-            const e = 1 - Math.pow(1 - k, 3)
-            nums.forEach((n, i) => {
-              const s = stats[i]
-              n.textContent = s.fmt(s.value * e)
-            })
-            if (bar) bar.style.transform = `scaleX(${p})`
-            const idx = Math.max(0, Math.min(slides.length - 1, Math.floor(tl.time() + 0.05)))
-            if (idx !== active) {
-              active = idx
-              steps.forEach((s, i) => s.toggleAttribute('data-active', i === idx))
-            }
-          },
+        },
+        onUpdate: () => {
+          const p = tl.progress()
+          const k = Math.min(1, p / 0.55)
+          const e = 1 - Math.pow(1 - k, 3)
+          nums.forEach((n, i) => {
+            const s = stats[i]
+            n.textContent = s.fmt(s.value * e)
+          })
+          if (bar) bar.style.transform = `scaleX(${p})`
+          const idx = Math.max(0, Math.min(slides.length - 1, Math.floor(tl.time() + 0.05)))
+          if (idx !== active) {
+            active = idx
+            steps.forEach((s, i) => s.toggleAttribute('data-active', i === idx))
+          }
         },
       })
       slides.forEach((s, i) => {
@@ -65,9 +69,22 @@ export function Featured() {
         tl.to(s, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power2.inOut' }, i - 0.5)
         tl.to(imgs[i], { scale: 1.02, yPercent: 0, duration: 1.4, ease: 'power2.out' }, i - 0.5)
       })
-      tl.to({}, { duration: 0.6 })
+      tl.to({}, { duration: 0.3 })
     }, el)
-    return () => ctx.revert()
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh)
+    const pics = el.querySelectorAll('img')
+    pics.forEach((im) => !im.complete && im.addEventListener('load', refresh, { once: true }))
+    cleanup = () => {
+      window.removeEventListener('load', refresh)
+      ctx.revert()
+    }
+    })
+    return () => {
+      cancelled = true
+      cleanup()
+    }
   }, [reduced])
 
   if (reduced) {
@@ -121,7 +138,7 @@ export function Featured() {
             </div>
             <ol className="hidden flex-col items-end gap-3 pt-2 md:flex" aria-label="Fotografias">
               {car.images.map((im, i) => (
-                <li key={im.name} data-step data-active={i === 0 ? '' : undefined} className="group flex items-center gap-3 text-white/40 transition-colors duration-500 data-[active]:text-white">
+                <li key={im.name} data-step data-active={i === 0 ? '' : undefined} className="group flex items-center gap-3 text-white/75 transition-colors duration-500 data-[active]:text-white">
                   <span className="eyebrow text-[0.65rem]">{im.label}</span>
                   <span className="tabular text-xs">{String(i + 1).padStart(2, '0')}</span>
                   <span className="h-px w-6 bg-current transition-all duration-500 group-data-[active]:w-12 group-data-[active]:bg-sun" />
