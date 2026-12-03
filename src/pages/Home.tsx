@@ -26,13 +26,13 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full bg-ink lg:absolute lg:bottom-0 lg:left-[52%] lg:right-0 lg:top-[72px] lg:mt-0 lg:aspect-auto lg:w-auto">
+      <div className="cut-hero-photo tint relative -mt-6 aspect-[4/3] w-full bg-ink lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[50%]">
         <Img
           name="m4y-front"
           priority
           sizes="(min-width: 1024px) 48vw, 100vw"
           alt="BMW M4 Competition Austin Yellow numa estrada de serra, com Viseu ao fundo"
-          className="size-full object-cover object-[45%_62%]"
+          className="size-full object-cover"
         />
       </div>
     </section>
@@ -136,7 +136,7 @@ function Testimonials() {
             return (
               <li key={q.name} className="w-[85%] shrink-0 snap-start md:col-span-4 md:w-auto" data-reveal>
                 <figure className="flex h-full flex-col bg-ink-2">
-                  <div className="aspect-[16/9] overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden">
                     <Img name={c.images[0].name} alt="" sizes="(min-width: 768px) 33vw, 85vw" className="size-full object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col p-3">
@@ -187,14 +187,14 @@ function TestDriveBanner() {
     ) : null
   const car = cars.find((c) => c.id === f.car)
   return (
-    <section id="test-drive" className="relative overflow-hidden bg-ink" aria-labelledby="banner-title">
-      <div className="tint relative aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
-        <Img name="m4y-rear" alt="" sizes="100vw" className="size-full object-cover object-[70%_60%]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent lg:hidden" />
-      </div>
-      <div aria-hidden="true" className="scrim-banner absolute inset-0 hidden lg:block" />
-      <div className="wrap relative grid grid-cols-12 gap-x-3 gap-y-6 pb-8 pt-3 lg:py-16">
-        <div className="col-span-12 lg:col-span-6" data-reveal>
+    <section id="test-drive" className="section relative overflow-hidden bg-ink" aria-labelledby="banner-title">
+      <div className="wrap grid grid-cols-12 gap-x-3 gap-y-6">
+        <div className="relative col-span-12 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:self-center">
+          <div className="tint relative aspect-[4/3]">
+            <Img name="m4y-rear" alt="Traseira do BMW M4 Competition Austin Yellow" sizes="(min-width: 1280px) 740px, (min-width: 1024px) 58vw, 100vw" className="size-full object-cover" />
+          </div>
+        </div>
+        <div className="col-span-12 lg:col-span-5 lg:col-start-1 lg:row-start-1" data-reveal>
           <p className="eyebrow">Test drive</p>
           <h2 id="banner-title" className="mt-2 font-display text-h2 text-paper">
             Sente-o antes de <span className="text-sun">decidires.</span>
@@ -204,7 +204,7 @@ function TestDriveBanner() {
             <Link to="/test-drive" className="link">Prefiro escolher dia e hora no formulário completo</Link>
           </p>
         </div>
-        <div className="col-span-12 md:col-span-8 lg:col-span-5 lg:col-start-8" data-reveal>
+        <div className="col-span-12 md:col-span-8 lg:col-span-5 lg:col-start-1 lg:row-start-2" data-reveal>
           <div className="bg-ink-2 p-3 lg:p-4">
             {sent ? (
               <div role="status">

@@ -209,17 +209,14 @@
   }
 
   .hero-split { --h: max(640px, calc(100svh - 72px)); }
-  .cut-hero-photo { clip-path: polygon(0 calc(100vw * 0.1228), 100% 0, 100% 100%, 0 100%); }
-  @media (min-width: 1024px) {
-    .cut-hero-photo { clip-path: polygon(calc(var(--h) * 0.1228) 0, 100% 0, 100% 100%, 0 100%); }
-  }
+  .cut-hero-photo { clip-path: polygon(0 16.4%, 100% 0, 100% 100%, 0 100%); }
   .cut-top { clip-path: polygon(0 calc(100vw * 0.1228), 100% 0, 100% 100%, 0 100%); padding-top: calc(64px + 100vw * 0.1228); }
   @media (min-width: 1024px) {
     .cut-top { clip-path: polygon(0 calc(100vw * 0.1051), 100% 0, 100% 100%, 0 100%); padding-top: calc(96px + 100vw * 0.1051); }
   }
 
   .scrim-banner {
-    background: linear-gradient(90deg, #231F20 0%, rgba(35, 31, 32, 0.95) 45%, rgba(35, 31, 32, 0.55) 72%, rgba(35, 31, 32, 0.25) 100%);
+    background: linear-gradient(90deg, #231F20 0%, #231F20 42%, rgba(35, 31, 32, 0.35) 52%, rgba(35, 31, 32, 0) 64%);
   }
 
   [data-reveal] { transition: opacity .5s ease-out, transform .5s ease-out; }
