@@ -3,8 +3,8 @@
 
 @layer base {
   html {
-    background: #231F20;
-    color: #FFFFFF;
+    background: #FFD523;
+    color: #231F20;
     font-family: Inter, ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -20,10 +20,10 @@
   }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: #FFD523; color: #231F20; }
+  ::selection { background: #231F20; color: #FFD523; }
   :focus { outline: none; }
   :focus-visible {
-    outline: 2px solid #FFD523;
+    outline: 2px solid #231F20;
     outline-offset: 3px;
   }
   img { display: block; max-width: 100%; height: auto; }
@@ -50,7 +50,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #FFD523;
+    color: #231F20;
   }
   .tabular { font-variant-numeric: tabular-nums; }
 
@@ -68,19 +68,19 @@
     border: 1.5px solid transparent;
     transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out;
   }
-  .btn-primary { background: #FFD523; color: #231F20; border-color: #FFD523; }
-  .btn-primary:hover { background: #FFFFFF; border-color: #FFFFFF; }
-  .btn-secondary { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
-  .btn-secondary:hover { background: #FFFFFF; color: #231F20; }
+  .btn-primary { background: #231F20; color: #FFD523; border-color: #231F20; }
+  .btn-primary:hover { background: #FFFFFF; color: #231F20; }
+  .btn-secondary { background: transparent; color: #231F20; border-color: #231F20; }
+  .btn-secondary:hover { background: #231F20; color: #FFD523; }
 
   .link {
-    color: #FFFFFF;
+    color: #231F20;
     text-decoration: underline;
-    text-decoration-color: #FFD523;
+    text-decoration-color: #231F20;
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
-  .link:hover { color: #FFD523; }
+  .link:hover { text-decoration-thickness: 3px; }
 
   .chip {
     position: relative;
@@ -91,35 +91,35 @@
     padding: 0 16px;
     font-size: 1rem;
     font-weight: 600;
-    color: #FFFFFF;
-    border: 1.5px solid #9E9A9B;
+    color: #231F20;
+    border: 1.5px solid rgb(35 31 32 / 65%);
     cursor: pointer;
     transition: background-color .2s ease-out, color .2s ease-out, border-color .2s ease-out;
   }
-  .chip:hover { border-color: #FFFFFF; }
-  .chip:has(input:checked) { background: #FFD523; border-color: #FFD523; color: #231F20; }
-  .chip:has(input:focus-visible) { outline: 2px solid #FFD523; outline-offset: 3px; }
+  .chip:hover { border-color: #231F20; }
+  .chip:has(input:checked) { background: #231F20; border-color: #231F20; color: #FFD523; }
+  .chip:has(input:focus-visible) { outline: 2px solid #231F20; outline-offset: 3px; }
 
   .field {
     width: 100%;
     min-height: 48px;
     padding: 8px 16px;
-    background: #231F20;
-    color: #FFFFFF;
-    border: 1.5px solid #9E9A9B;
+    background: #FFD523;
+    color: #231F20;
+    border: 1.5px solid rgb(35 31 32 / 65%);
     border-radius: 0;
     font-size: 1.0625rem;
   }
-  .field:hover { border-color: #FFFFFF; }
-  .field[aria-invalid="true"] { border-color: #FFD523; border-width: 2px; }
+  .field:hover { border-color: #231F20; }
+  .field[aria-invalid="true"] { border-color: #231F20; border-width: 2px; }
   select.field {
     appearance: none;
     padding-right: 48px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23FFD523' stroke-width='2'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23231F20' stroke-width='2'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 16px center;
   }
-  select.field option { background: #231F20; color: #FFFFFF; }
+  select.field option { background: #FFD523; color: #231F20; }
 
   .check {
     appearance: none;
@@ -127,8 +127,8 @@
     width: 24px;
     height: 24px;
     margin: 0;
-    border: 1.5px solid #9E9A9B;
-    background: #231F20;
+    border: 1.5px solid rgb(35 31 32 / 65%);
+    background: #FFD523;
     display: grid;
     place-content: center;
     cursor: pointer;
@@ -138,12 +138,12 @@
     width: 12px;
     height: 12px;
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    background: #231F20;
+    background: #FFD523;
     transform: scale(0);
   }
-  .check:checked { background: #FFD523; border-color: #FFD523; }
+  .check:checked { background: #231F20; border-color: #231F20; }
   .check:checked::before { transform: scale(1); }
-  .check[aria-invalid="true"] { border-color: #FFD523; border-width: 2px; }
+  .check[aria-invalid="true"] { border-color: #231F20; border-width: 2px; }
 
   .range {
     -webkit-appearance: none;
@@ -156,27 +156,27 @@
   }
   .range::-webkit-slider-runnable-track {
     height: 4px;
-    background: linear-gradient(to right, #FFD523 var(--p), #9E9A9B var(--p));
+    background: linear-gradient(to right, #231F20 var(--p), rgb(35 31 32 / 65%) var(--p));
   }
-  .range::-moz-range-track { height: 4px; background: #9E9A9B; }
-  .range::-moz-range-progress { height: 4px; background: #FFD523; }
+  .range::-moz-range-track { height: 4px; background: rgb(35 31 32 / 65%); }
+  .range::-moz-range-progress { height: 4px; background: #231F20; }
   .range::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 24px;
     height: 24px;
     margin-top: -10px;
     border-radius: 999px;
-    background: #FFD523;
-    border: 3px solid #231F20;
-    box-shadow: 0 0 0 1.5px #FFD523;
+    background: #231F20;
+    border: 3px solid #FFD523;
+    box-shadow: 0 0 0 1.5px #231F20;
   }
   .range::-moz-range-thumb {
     width: 18px;
     height: 18px;
     border-radius: 999px;
-    background: #FFD523;
-    border: 3px solid #231F20;
-    box-shadow: 0 0 0 1.5px #FFD523;
+    background: #231F20;
+    border: 3px solid #FFD523;
+    box-shadow: 0 0 0 1.5px #231F20;
   }
 
   .no-scrollbar { scrollbar-width: none; }
@@ -184,18 +184,18 @@
 
   .scrim-hero {
     background:
-      linear-gradient(0deg, #231F20 0%, rgba(35, 31, 32, 0) 28%),
-      linear-gradient(90deg, #231F20 0%, rgba(35, 31, 32, 0.94) 38%, rgba(35, 31, 32, 0.78) 56%, rgba(35, 31, 32, 0) 78%);
+      linear-gradient(0deg, #FFD523 0%, rgba(255, 213, 35, 0) 28%),
+      linear-gradient(90deg, #FFD523 0%, rgba(255, 213, 35, 0.94) 38%, rgba(255, 213, 35, 0.78) 56%, rgba(255, 213, 35, 0) 78%);
   }
 
 
-  .on-sun { background: #FFD523; color: #231F20; }
-  .on-sun .eyebrow { color: #231F20; }
-  .on-sun :focus-visible, .on-sun .chip:has(input:focus-visible) { outline-color: #231F20; }
-  .btn-ink { background: #231F20; color: #FFD523; border-color: #231F20; }
-  .btn-ink:hover { background: #FFFFFF; color: #231F20; border-color: #231F20; }
-  .btn-outline-ink { background: transparent; color: #231F20; border-color: #231F20; }
-  .btn-outline-ink:hover { background: #231F20; color: #FFD523; }
+  .on-sun { background: #231F20; color: #FFD523; }
+  .on-sun .eyebrow { color: #FFD523; }
+  .on-sun :focus-visible, .on-sun .chip:has(input:focus-visible) { outline-color: #FFD523; }
+  .btn-ink { background: #FFD523; color: #231F20; border-color: #FFD523; }
+  .btn-ink:hover { background: #FFFFFF; color: #231F20; border-color: #FFFFFF; }
+  .btn-outline-ink { background: transparent; color: #FFD523; border-color: #FFD523; }
+  .btn-outline-ink:hover { background: #FFD523; color: #231F20; }
 
   .tint { position: relative; isolation: isolate; }
   .tint::after {
@@ -208,6 +208,8 @@
     pointer-events: none;
   }
 
+  .on-sun ::selection { background: #FFD523; color: #231F20; }
+  .field::placeholder { color: #231F20; opacity: .8; }
   .hero-split {
     --font: clamp(3rem, 8vw, 7.5rem);
     --wl: max(48px, (100vw - 1280px) / 2);
@@ -244,3 +246,11 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal].rv { opacity: 1; transform: none; }
 }
+
+header img[alt="MiraSerra"], footer img[alt="MiraSerra"] {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(6%) saturate(704%) hue-rotate(294deg) brightness(92%) contrast(95%);
+}
+.on-sun p.text-lead, .on-sun p.text-body { color: #FFFFFF; }
+a.hover\:text-sun:hover { text-decoration: underline; text-underline-offset: 4px; }
+svg [stroke="#FFD523"], #contactos svg [stroke="#FFFFFF"] { stroke: #231F20; }
+#contactos svg circle[fill="#FFD523"] { fill: #231F20; stroke: #FFD523; }
